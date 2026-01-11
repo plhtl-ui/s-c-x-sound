@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ssss Sound Hunt Easy! 🌭</title>
+    <style>
+        body { 
+            font-family: 'Comic Sans MS', cursive; 
+            background: linear-gradient(to bottom, #FFD700, #87CEEB); 
+            text-align: center; 
+            margin: 0; 
+            padding: 20px; 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            color: #333;
+        }
+        h1 { color: #FF4500; font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px #FFF; }
+        #game { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 500px; width: 90%; }
+        #emoji { font-size: 8em; margin: 20px 0; }
+        #word { font-size: 3em; font-weight: bold; color: #FF1493; margin: 10px 0; }
+        button { font-size: 2em; padding: 20px 40px; margin: 10px; border: none; border-radius: 50px; cursor: pointer; transition: transform 0.2s; }
+        #yes { background: #32CD32; color: white; }
+        #no { background: #FF6347; color: white; }
+        button:active { transform: scale(0.95); }
+        #feedback { font-size: 2em; margin: 20px 0; min-height: 60px; }
+        #score { font-size: 1.5em; color: #4169E1; }
+        #playAgain { background: #9370DB; color: white; font-size: 1.5em; display: none; }
+        .sss { animation: shake 0.5s; color: #FF4500; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+    </style>
+</head>
+<body>
+    <div id="game">
+        <h1>🌭 Ssss Sound Hunt with Sammy! 🌭</h1>
+        <p>Tap <strong>Yes 🐍</strong> if the word has the <span class="sss">Sssss</span> sound!</p>
+        <div id="emoji"></div>
+        <div id="word"></div>
+        <button id="yes">Yes! 🐍</button>
+        <button id="no">No 😿</button>
+        <div id="feedback"></div>
+        <div id="score">Score: <span id="scoreNum">0</span></div>
+        <button id="playAgain">Next Word! ➡️</button>
+    </div>
+
+    <script>
+        const words = [
+            {emoji: '🌭', word: 'sausage', hasS: true},
+            {emoji: '💋', word: 'kiss', hasS: true},
+            {emoji: '🪙', word: 'cent', hasS: true},
+            {emoji: '🏙️', word: 'city', hasS: true},
+            {emoji: '🪓', word: 'axe', hasS: true},
+            {emoji: '🦊', word: 'fox', hasS: true},
+            {emoji: '🎟️', word: 'pass', hasS: true},
+            {emoji: '6️⃣', word: 'six', hasS: true},
+            {emoji: '⭕', word: 'circle', hasS: true},
+            {emoji: '🔊', word: 'sound', hasS: true},
+            {emoji: '🌊', word: 'sea', hasS: true},
+            {emoji: '🎪', word: 'circus', hasS: true},
+            {emoji: '☀️', word: 'sun', hasS: true},
+            {emoji: '📦', word: 'box', hasS: true},
+            {emoji: '🥪', word: 'sandwich', hasS: true},
+            {emoji: '✏️', word: 'pencil', hasS: true},
+            // Easy "No S" words
+            {emoji: '🐶', word: 'dog', hasS: false},
+            {emoji: '🐱', word: 'cat', hasS: false},
+            {emoji: '🛍️', word: 'bag', hasS: false},
+            {emoji: '🐜', word: 'ant', hasS: false},
+            {emoji: '⚾', word: 'bat', hasS: false},
+            {emoji: '🏃', word: 'fit', hasS: false},
+            {emoji: '🟢', word: 'gap', hasS: false}
+        ];
+
+        let currentWord = {};
+        let score = 0;
+
+        function nextWord() {
+            currentWord = words[Math.floor(Math.random() * words.length)];
+            document.getElementById('emoji').textContent = currentWord.emoji;
+            document.getElementById('word').textContent = currentWord.word;
+            document.getElementById('feedback').textContent = '';
+            document.getElementById('playAgain').style.display = 'none';
+        }
+
+        function check(answer) {
+            const correct = answer === currentWord.hasS;
+            if (correct) {
+                score++;
+                document.getElementById('feedback').textContent = 'Super Ssss! 🐍✨';
+                document.getElementById('feedback').style.color = '#32CD32';
+            } else {
+                document.getElementById('feedback').textContent = `No... '${currentWord.word}' has no Ssss! 😿`;
+                document.getElementById('feedback').style.color = '#FF6347';
+            }
+            document.getElementById('scoreNum').textContent = score;
+            document.getElementById('playAgain').style.display = 'block';
+        }
+
+        document.getElementById('yes').onclick = () => check(true);
+        document.getElementById('no').onclick = () => check(false);
+        document.getElementById('playAgain').onclick = nextWord;
+
+        nextWord(); // Start the game
+    </script>
+</body>
+</html> 
